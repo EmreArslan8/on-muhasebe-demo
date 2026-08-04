@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mizan Pro — Ön Muhasebe & E-Belge Platformu (Demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">M</div>
+      <div class="brand-text">
+        <strong>Mizan Pro</strong>
+        <span>Ön Muhasebe & E-Belge</span>
+      </div>
+    </div>
+
+    <nav class="nav" id="nav">
+      <button class="nav-item active" data-view="dashboard">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        Genel Bakış
+      </button>
+      <button class="nav-item" data-view="cari">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.3-5 6.5-5s5.7 1.8 6.5 5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 15c2.6.3 4.4 1.9 5.2 4.5"/></svg>
+        Cari Hesap
+        <span class="nav-badge">24</span>
+      </button>
+      <button class="nav-item" data-view="stok">
+        <svg viewBox="0 0 24 24"><path d="M12 2l8 4v12l-8 4-8-4V6z"/><path d="M12 6v12M4 6l8 4M20 6l-8 4"/></svg>
+        Stok & Depo
+      </button>
+      <button class="nav-item" data-view="urun">
+        <svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>
+        Ürün & Envanter
+      </button>
+      <button class="nav-item" data-view="ceksenet">
+        <svg viewBox="0 0 24 24"><path d="M6 2h9l4 4v16H6z"/><path d="M15 2v4h4"/><path d="M9 12h6M9 16h6"/></svg>
+        Çek & Senet
+        <span class="nav-badge amber">3</span>
+      </button>
+      <button class="nav-item" data-view="kasa">
+        <svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="14" rx="2"/><path d="M2.5 10.5h19"/><path d="M6 15.5h3"/><circle cx="17.5" cy="14.5" r="1.2"/></svg>
+        Kasa & Banka
+      </button>
+      <button class="nav-item" data-view="rapor">
+        <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>
+        Raporlama
+      </button>
+      <button class="nav-item" data-view="ebelge">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6M9 12h4"/></svg>
+        E-Belge
+        <span class="nav-dot"></span>
+      </button>
+      <button class="nav-item" data-view="bayi">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-6 9 6"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg>
+        Bayiler
+      </button>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="tenant-card">
+        <div class="tenant-avatar">MG</div>
+        <div>
+          <strong>Merter Giyim A.Ş.</strong>
+          <span>Tenant: MTR-0421</span>
+        </div>
+        <svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <button class="nav-item logout" data-view="logout">
+        <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>
+        Oturumu Kapat
+      </button>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main class="main">
+    <header class="topbar">
+      <div class="search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="text" id="globalSearch" placeholder="Cari, ürün, fatura, belge ara… (örn: e-fatura)">
+      </div>
+      <div class="topbar-right">
+        <div class="phase-chip">MVP Demo — Sahte veriler</div>
+        <button class="icon-btn" id="bellBtn">
+          <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+          <span class="bell-dot"></span>
+        </button>
+        <div class="user">
+          <div class="user-avatar">AE</div>
+          <div>
+            <strong>Ayşe Erdem</strong>
+            <span>Yönetici</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="content" id="content"></div>
+  </main>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal" id="modal">
+    <div class="modal-head">
+      <h3 id="modalTitle">Yeni E-Fatura</h3>
+      <button class="icon-btn" id="modalClose"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot">
+      <button class="btn ghost" id="modalCancel">Vazgeç</button>
+      <button class="btn primary" id="modalSave">Oluştur</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
